@@ -32,7 +32,9 @@
                 "type": "object",
                 "properties": {
                     "requestId": {
-                        "type": "string"
+                        "type": "string",
+                        "title": "Request ID",
+                        "description": "Unique opaque correlation ID for this lookup."
                     },
                     "type": {
                         "type": "string",
@@ -41,10 +43,14 @@
                             "name",
                             "email",
                             "phone"
-                        ]
+                        ],
+                        "title": "Lookup type",
+                        "description": "Exact-match field to search."
                     },
                     "value": {
-                        "type": "string"
+                        "type": "string",
+                        "title": "Lookup value",
+                        "description": "Value to match against the authorized source."
                     }
                 },
                 "required": [
@@ -98,31 +104,38 @@
                 "properties": {
                     "recordId": {
                         "type": "string",
-                        "description": "Unique ID in the supplied source."
+                        "description": "Unique ID in the supplied source.",
+                        "title": "Record ID"
                     },
                     "name": {
                         "type": "string",
-                        "description": "Authorized name field."
+                        "description": "Authorized name field.",
+                        "title": "Name"
                     },
                     "email": {
                         "type": "string",
-                        "description": "Authorized email field."
+                        "description": "Authorized email field.",
+                        "title": "Email"
                     },
                     "phone": {
                         "type": "string",
-                        "description": "Authorized phone field."
+                        "description": "Authorized phone field.",
+                        "title": "Phone"
                     },
                     "city": {
                         "type": "string",
-                        "description": "Authorized city field."
+                        "description": "Authorized city field.",
+                        "title": "City"
                     },
                     "state": {
                         "type": "string",
-                        "description": "Authorized state field."
+                        "description": "Authorized state field.",
+                        "title": "State"
                     },
                     "country": {
                         "type": "string",
-                        "description": "Authorized country field."
+                        "description": "Authorized country field.",
+                        "title": "Country"
                     }
                 },
                 "required": [
@@ -150,7 +163,7 @@
             "title": "Optional result fields",
             "type": "array",
             "description": "Choose only fields your dashboard needs. recordId is always included; name is the default.",
-            "editor": "json",
+            "editor": "select",
             "items": {
                 "type": "string",
                 "enum": [
@@ -164,9 +177,6 @@
             },
             "uniqueItems": true,
             "default": [
-                "name"
-            ],
-            "prefill": [
                 "name"
             ]
         }
