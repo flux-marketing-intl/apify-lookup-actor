@@ -2,6 +2,30 @@
 
 A TypeScript Apify Actor for a dashboard's batch record-lookup workflow. It returns a consistent result per request and a run summary. It supports synthetic demo data, records supplied by the caller, and existing Apify datasets the caller is authorized to process. It does **not** crawl third-party people-search sites, bypass CAPTCHA, enrich private records, or query an external data broker.
 
+## Local dashboard
+
+The repository includes **Lookup Desk**, a lightweight web interface and server-side Apify client under `dashboard/`. It requires Node.js 24 and no additional dependencies for the dashboard itself.
+
+1. Open a terminal in a local clone of this repository.
+2. Create an appropriately scoped Apify API token in Apify Console. Never commit it or put it into browser JavaScript.
+3. Set the token in the terminal and start the server. On Windows PowerShell:
+
+   ```powershell
+   $env:APIFY_TOKEN = "YOUR_APIFY_TOKEN"
+   npm run dashboard
+   ```
+
+   On macOS or Linux:
+
+   ```bash
+   export APIFY_TOKEN="YOUR_APIFY_TOKEN"
+   npm run dashboard
+   ```
+
+4. Open `http://127.0.0.1:8787` and run the prefilled demo batch. Change the data source only if you own or have permission to process the records. Use the result-field selector to limit what appears in the output.
+
+The backend listens only on the loopback address and rejects cross-origin requests. It keeps run IDs in the current server process, polls the Actor through the API, and verifies output against the run summary before displaying it. Restarting the dashboard clears the local run list; results remain in the corresponding Apify run. Do not expose this local server publicly. For a hosted team dashboard, add authentication, access control and per-user run ownership before deployment. No Apify token is returned to the front end.
+
 ## Quick start
 
 Build this Actor on Apify and select the prefilled **Synthetic demo** input. It uses fictional records only. See [examples/demo-input.json](examples/demo-input.json) and [examples/inline-input.json](examples/inline-input.json) for inputs.
@@ -114,7 +138,7 @@ For long-running jobs, apply bounded polling with backoff and handle failed/abor
 
 ## Development and verification
 
-- `npm test` runs deterministic local tests of validation, normalization, matching, limits and output minimization using Node.js 24.
+- `npm test` runs deterministic local tests of validation, normalization, matching, limits and output minimization using Node.js 24, plus local dashboard API tests with a simulated Apify client.
 - `npm run build` compiles the TypeScript code in the existing Apify Docker image.
 - Build and run the Actor on Apify to verify the real SDK environment. The dataset source requires a separate run using an authorized dataset and appropriate permissions.
 - The previous connectivity diagnostic is retained in Git history, not in this lookup entry point. This Actor does not need a proxy or disable TLS verification.

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lookup Desk</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="topbar">
+    <div class="shell toolbar"><div class="brand"><span class="brand-icon" aria-hidden="true">L</span><strong>Lookup Desk</strong></div><span id="connection" class="chip neutral">Checking connection</span></div>
+</header>
+<main class="shell">
+    <div class="page-title"><div><h1>Record lookup</h1><p>Search your records in batches through Apify.</p></div><a href="https://console.apify.com/actors/9BbmI05zFhTwy30PD/source" target="_blank" rel="noopener noreferrer" class="button secondary">Open Actor ↗</a></div>
+    <div id="notice" role="status" class="notice" hidden></div>
+    <div class="workspace">
+        <form id="lookup-form" class="panel controls">
+            <h2>New lookup</h2>
+            <label for="source">Data source</label>
+            <select id="source"><option value="demo">Demo · fictional records</option><option value="inline">Supplied records</option><option value="dataset">Authorized Apify dataset</option></select>
+            <div id="inline-config" hidden>
+                <label for="records">Records (JSON array)</label>
+                <textarea id="records" rows="5" placeholder='[{"recordId":"record-1","name":"Example name"}]'></textarea>
+            </div>
+            <div id="dataset-config" hidden><label for="dataset-id">Dataset ID</label><input id="dataset-id" placeholder="Apify dataset ID" autocomplete="off"></div>
+            <label id="authorization" class="check consent" hidden><input type="checkbox" id="confirm"> I have permission to process these records.</label>
+            <div class="section-label"><label>Lookup requests</label><button type="button" id="add-query" class="text-button">+ Add request</button></div>
+            <div id="queries" class="queries"></div>
+            <div class="field-options">
+                <label>Return fields</label>
+                <div class="checkbox-grid" id="field-list">
+                    <label class="check"><input type="checkbox" value="name" checked> Name</label>
+                    <label class="check"><input type="checkbox" value="email"> Email</label>
+                    <label class="check"><input type="checkbox" value="phone"> Phone</label>
+                    <label class="check"><input type="checkbox" value="city"> City</label>
+                    <label class="check"><input type="checkbox" value="state"> State</label>
+                    <label class="check"><input type="checkbox" value="country"> Country</label>
+                </div>
+                <label for="max-matches">Max matches per request</label><input type="number" id="max-matches" min="1" max="100" value="10" required>
+            </div>
+            <button id="submit" class="button primary" type="submit" disabled>Run lookup</button>
+        </form>
+        <section class="panel results-panel" aria-live="polite">
+            <div class="results-header"><div><h2>Results</h2><span id="run-info" class="muted">No run yet</span></div><button id="download" class="button secondary" disabled>Export JSON</button></div>
+            <div class="stats">
+                <div><span>Processed</span><strong id="processed">—</strong></div>
+                <div><span>Found</span><strong id="found">—</strong></div>
+                <div><span>Not found</span><strong id="not-found">—</strong></div>
+                <div><span>Invalid</span><strong id="invalid">—</strong></div>
+            </div>
+            <div id="empty" class="empty"><div class="empty-icon">⌕</div><h3>Ready for a lookup</h3><p>Run a batch to see its matching records here.</p></div>
+            <div id="running" class="empty" hidden><div class="spinner"></div><h3>Actor is running</h3><p id="running-status"></p><button id="resume" class="button secondary" hidden>Check run</button></div>
+            <div id="table-wrap" class="table-wrap" hidden>
+                <table><thead><tr><th>Request</th><th>Type</th><th>Status</th><th>Matches</th><th>Records</th></tr></thead><tbody id="rows"></tbody></table>
+            </div>
+        </section>
+    </div>
+</main>
+</body>
+</html>

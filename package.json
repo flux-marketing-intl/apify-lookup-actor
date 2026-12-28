@@ -35,7 +35,8 @@
         "format": "prettier --write .",
         "format:check": "prettier --check .",
         "test": "node --test test/*.test.ts",
-        "postinstall": "npx crawlee install-playwright-browsers"
+        "postinstall": "npx crawlee install-playwright-browsers",
+        "dashboard": "node dashboard/server.mjs"
     },
     "author": "It's not you it's me",
     "license": "ISC"
