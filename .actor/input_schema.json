@@ -1,25 +1,177 @@
 {
     "$schema": "https://apify.com/schemas/v1/input.ide.json",
-    "title": "PlaywrightCrawler Template",
+    "title": "Authorized Record Lookup",
     "type": "object",
     "schemaVersion": 1,
     "properties": {
-        "startUrls": {
-            "title": "Start URLs",
+        "source": {
+            "title": "Record source",
+            "type": "string",
+            "description": "Use synthetic demo records, records supplied in the input, or an authorized existing Apify dataset.",
+            "editor": "select",
+            "enum": [
+                "demo",
+                "inline",
+                "dataset"
+            ],
+            "enumTitles": [
+                "Synthetic demo",
+                "Authorized supplied records",
+                "Authorized Apify dataset"
+            ],
+            "default": "demo"
+        },
+        "lookupRequests": {
+            "title": "Lookup requests",
             "type": "array",
-            "description": "URLs to start with.",
-            "editor": "requestListSources",
+            "description": "One unique requestId, lookup type, and value per query. Exact-match results only; use opaque request IDs.",
+            "editor": "json",
+            "minItems": 1,
+            "maxItems": 1000,
+            "items": {
+                "type": "object",
+                "properties": {
+                    "requestId": {
+                        "type": "string"
+                    },
+                    "type": {
+                        "type": "string",
+                        "enum": [
+                            "recordId",
+                            "name",
+                            "email",
+                            "phone"
+                        ]
+                    },
+                    "value": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "requestId",
+                    "type",
+                    "value"
+                ]
+            },
             "prefill": [
                 {
-                    "url": "https://apify.com"
+                    "requestId": "q-001",
+                    "type": "recordId",
+                    "value": "demo-001"
+                },
+                {
+                    "requestId": "q-002",
+                    "type": "name",
+                    "value": "Demo Person A"
+                },
+                {
+                    "requestId": "q-003",
+                    "type": "email",
+                    "value": "demo-b@example.com"
+                },
+                {
+                    "requestId": "q-004",
+                    "type": "phone",
+                    "value": "(202) 555-0103"
+                },
+                {
+                    "requestId": "q-005",
+                    "type": "recordId",
+                    "value": "demo-404"
                 }
             ]
         },
-        "maxRequestsPerCrawl": {
-            "title": "Max Requests per Crawl",
+        "confirmAuthorized": {
+            "title": "Confirm authorized access",
+            "type": "boolean",
+            "description": "Required for inline or dataset sources. Confirm that you are entitled to process these records.",
+            "default": false
+        },
+        "records": {
+            "title": "Supplied records",
+            "type": "array",
+            "description": "Used in inline mode only. Include recordId and optional name, email, phone, city, state, country. Do not submit unnecessary personal information.",
+            "editor": "json",
+            "maxItems": 10000,
+            "items": {
+                "type": "object",
+                "properties": {
+                    "recordId": {
+                        "type": "string",
+                        "description": "Unique ID in the supplied source."
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "Authorized name field."
+                    },
+                    "email": {
+                        "type": "string",
+                        "description": "Authorized email field."
+                    },
+                    "phone": {
+                        "type": "string",
+                        "description": "Authorized phone field."
+                    },
+                    "city": {
+                        "type": "string",
+                        "description": "Authorized city field."
+                    },
+                    "state": {
+                        "type": "string",
+                        "description": "Authorized state field."
+                    },
+                    "country": {
+                        "type": "string",
+                        "description": "Authorized country field."
+                    }
+                },
+                "required": [
+                    "recordId"
+                ]
+            },
+            "prefill": []
+        },
+        "sourceDatasetId": {
+            "title": "Authorized dataset ID",
+            "type": "string",
+            "description": "Used in dataset mode only. Existing Apify dataset ID accessible to this Actor.",
+            "editor": "textfield",
+            "prefill": ""
+        },
+        "maxMatches": {
+            "title": "Maximum matches per request",
             "type": "integer",
-            "description": "Maximum number of requests that can be made by this crawler.",
-            "default": 100
+            "description": "Cap returned records per request; full matching counts are still reported.",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 100
+        },
+        "returnFields": {
+            "title": "Optional result fields",
+            "type": "array",
+            "description": "Choose only fields your dashboard needs. recordId is always included; name is the default.",
+            "editor": "json",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "name",
+                    "email",
+                    "phone",
+                    "city",
+                    "state",
+                    "country"
+                ]
+            },
+            "uniqueItems": true,
+            "default": [
+                "name"
+            ],
+            "prefill": [
+                "name"
+            ]
         }
-    }
+    },
+    "required": [
+        "lookupRequests"
+    ]
 }

@@ -1,12 +1,17 @@
 {
     "$schema": "https://apify.com/schemas/v1/output.ide.json",
     "actorOutputSchemaVersion": 1,
-    "title": "Output schema",
+    "title": "Lookup outputs",
     "properties": {
         "results": {
             "type": "string",
-            "title": "Results",
+            "title": "Lookup results",
             "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "summary": {
+            "type": "string",
+            "title": "Run summary",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
         }
     }
 }

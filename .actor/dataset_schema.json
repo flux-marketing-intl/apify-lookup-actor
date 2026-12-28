@@ -1,23 +1,188 @@
 {
     "$schema": "https://apify.com/schemas/v1/dataset.ide.json",
     "actorSpecification": 1,
-    "fields": {},
+    "fields": {
+        "type": "object",
+        "properties": {
+            "schemaVersion": {
+                "type": "integer",
+                "enum": [
+                    1
+                ],
+                "description": "Stable response contract version."
+            },
+            "requestId": {
+                "type": "string",
+                "description": "Caller-provided correlation ID."
+            },
+            "lookupType": {
+                "type": "string",
+                "enum": [
+                    "recordId",
+                    "name",
+                    "email",
+                    "phone"
+                ],
+                "description": "Exact-match lookup type."
+            },
+            "source": {
+                "type": "string",
+                "enum": [
+                    "demo",
+                    "inline",
+                    "dataset"
+                ],
+                "description": "Record source."
+            },
+            "synthetic": {
+                "type": "boolean",
+                "description": "True for synthetic fixture results."
+            },
+            "status": {
+                "type": "string",
+                "enum": [
+                    "FOUND",
+                    "NOT_FOUND",
+                    "INVALID_QUERY"
+                ],
+                "description": "Outcome of the individual lookup."
+            },
+            "matchCount": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Total matches in the supplied source."
+            },
+            "returnedCount": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Number of records returned."
+            },
+            "truncated": {
+                "type": "boolean",
+                "description": "Whether additional matches were omitted by maxMatches."
+            },
+            "records": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "recordId": {
+                            "type": "string",
+                            "description": "Unique ID in the supplied source."
+                        },
+                        "name": {
+                            "type": "string",
+                            "description": "Authorized name field."
+                        },
+                        "email": {
+                            "type": "string",
+                            "description": "Authorized email field."
+                        },
+                        "phone": {
+                            "type": "string",
+                            "description": "Authorized phone field."
+                        },
+                        "city": {
+                            "type": "string",
+                            "description": "Authorized city field."
+                        },
+                        "state": {
+                            "type": "string",
+                            "description": "Authorized state field."
+                        },
+                        "country": {
+                            "type": "string",
+                            "description": "Authorized country field."
+                        }
+                    },
+                    "required": [
+                        "recordId"
+                    ],
+                    "additionalProperties": false
+                },
+                "description": "Matched records with only selected output fields."
+            },
+            "errorCode": {
+                "type": "string",
+                "enum": [
+                    "INVALID_QUERY_VALUE"
+                ],
+                "description": "Present for a malformed query value."
+            }
+        },
+        "required": [
+            "schemaVersion",
+            "requestId",
+            "lookupType",
+            "source",
+            "synthetic",
+            "status",
+            "matchCount",
+            "returnedCount",
+            "truncated",
+            "records"
+        ],
+        "additionalProperties": false
+    },
     "views": {
         "overview": {
-            "title": "Overview",
+            "title": "Lookup results",
             "transformation": {
-                "fields": ["title", "url"]
+                "fields": [
+                    "requestId",
+                    "lookupType",
+                    "status",
+                    "matchCount",
+                    "returnedCount",
+                    "truncated",
+                    "source",
+                    "synthetic",
+                    "records",
+                    "errorCode"
+                ]
             },
             "display": {
                 "component": "table",
                 "properties": {
-                    "title": {
-                        "label": "Title",
+                    "requestId": {
+                        "label": "Request ID",
                         "format": "text"
                     },
-                    "url": {
-                        "label": "URL",
-                        "format": "link"
+                    "lookupType": {
+                        "label": "Lookup type",
+                        "format": "text"
+                    },
+                    "status": {
+                        "label": "Status",
+                        "format": "text"
+                    },
+                    "matchCount": {
+                        "label": "Total matches",
+                        "format": "number"
+                    },
+                    "returnedCount": {
+                        "label": "Returned",
+                        "format": "number"
+                    },
+                    "truncated": {
+                        "label": "Truncated",
+                        "format": "boolean"
+                    },
+                    "source": {
+                        "label": "Source",
+                        "format": "text"
+                    },
+                    "synthetic": {
+                        "label": "Synthetic",
+                        "format": "boolean"
+                    },
+                    "records": {
+                        "label": "Records",
+                        "format": "array"
+                    },
+                    "errorCode": {
+                        "label": "Error code",
+                        "format": "text"
                     }
                 }
             }

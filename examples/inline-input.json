@@ -1,0 +1,21 @@
+{
+    "source": "inline",
+    "confirmAuthorized": true,
+    "records": [
+        {
+            "recordId": "sample-1",
+            "name": "Demo Contact",
+            "email": "demo@example.com"
+        }
+    ],
+    "lookupRequests": [
+        {
+            "requestId": "sample-query",
+            "type": "recordId",
+            "value": "sample-1"
+        }
+    ],
+    "returnFields": [
+        "name"
+    ]
+}

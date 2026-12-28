@@ -34,7 +34,7 @@
         "lint:fix": "eslint --fix",
         "format": "prettier --write .",
         "format:check": "prettier --check .",
-        "test": "vitest run",
+        "test": "node --test test/*.test.ts",
         "postinstall": "npx crawlee install-playwright-browsers"
     },
     "author": "It's not you it's me",

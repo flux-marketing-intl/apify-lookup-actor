@@ -1,0 +1,39 @@
+{
+    "source": "demo",
+    "lookupRequests": [
+        {
+            "requestId": "q-001",
+            "type": "recordId",
+            "value": "demo-001"
+        },
+        {
+            "requestId": "q-002",
+            "type": "name",
+            "value": "Demo Person A"
+        },
+        {
+            "requestId": "q-003",
+            "type": "email",
+            "value": "demo-b@example.com"
+        },
+        {
+            "requestId": "q-004",
+            "type": "phone",
+            "value": "(202) 555-0103"
+        },
+        {
+            "requestId": "q-005",
+            "type": "recordId",
+            "value": "demo-404"
+        }
+    ],
+    "maxMatches": 10,
+    "returnFields": [
+        "name",
+        "email",
+        "phone",
+        "city",
+        "state",
+        "country"
+    ]
+}
